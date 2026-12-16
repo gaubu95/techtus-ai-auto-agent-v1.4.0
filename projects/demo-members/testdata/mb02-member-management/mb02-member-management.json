@@ -1,0 +1,12 @@
+{
+  "_note": "Data test sheet 'MB02 - Member management' (site ví dụ). Chuỗi mẫu do AI đề xuất; tester duyệt kế hoạch (plans/mb02-member-management/plan.md, tự duyệt theo /uat).",
+  "MB02-005": { "_note": "Từ khoá theo TC: 'Yama'", "keyword": "Yama", "expected1": "Yamamoto Hina", "expected2": "Yamada Taro" },
+  "MB02-006": { "_note": "Hoa toàn bộ của hội viên có sẵn", "keyword": "SATO", "expectedName": "Sato Aiko" },
+  "MB02-007": { "_note": "Từ khoá chắc chắn không có", "keyword": "zzz-not-found" },
+  "MB02-009": { "_note": "Hội viên tạo mới", "name": "MB009-{stamp}", "email": "mb009-{stampCompact}@example.test" },
+  "MB02-010": { "_note": "Bỏ trống tên, email hợp lệ", "email": "mb010-{stampCompact}@example.test" },
+  "MB02-011": { "_note": "Email sai định dạng", "name": "MB011-{stamp}", "email": "abc" },
+  "MB02-012": { "_note": "Tên mới, email = email của hội viên đầu danh sách (đọc lúc chạy)", "name": "MB012-{stamp}" },
+  "MB02-013": { "_note": "Hội viên do chính TC tạo rồi xoá", "name": "MB013-{stamp}", "email": "mb013-{stampCompact}@example.test" },
+  "MB02-014": { "_note": "Hội viên có sẵn của site, bấm Cancel nên không đổi", "name": "Abe Chika" }
+}

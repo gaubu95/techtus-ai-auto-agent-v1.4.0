@@ -1,0 +1,39 @@
+{
+  "_doc": "Mẫu thêm 1 Round mới lên Google Sheet TC (ghi từ Sheet Admin site, 19/10/2026). Mọi chỉ số hàng/cột trong 'merges' là TƯƠNG ĐỐI so với ô góc trên-trái của nhóm cột Round mới (hàng 0 = hàng 1 của tab, cột 0 = cột đầu nhóm). 'endExclusive' như API Sheets. Chỉ số tuyệt đối = start của nhóm + chỉ số tương đối. Nguồn chép định dạng = nhóm Round liền trước (cùng độ rộng nhóm).",
+  "tab": {
+    "_doc": "Tab của từng màn: mỗi Round thường = 3 cột Mac-Chrome | Evidence | Link Bugs; Sheet nào chỉ có 2 cột (kết quả | Link Bugs) thì Round mới theo độ rộng Round cuối của Sheet đó",
+    "blockWidth": 3,
+    "formatRows": { "start": 0, "endExclusive": 41 },
+    "paste": ["PASTE_FORMAT", "PASTE_DATA_VALIDATION", "PASTE_CONDITIONAL_FORMATTING"],
+    "merges": [
+      { "what": "tiêu đề Round (vd. ４回目) gộp cả nhóm", "rows": [0, 2], "cols": [0, 3] },
+      { "what": "Evidence gộp dọc", "rows": [2, 4], "cols": [1, 2] },
+      { "what": "Link Bugs gộp dọc", "rows": [2, 4], "cols": [2, 3] }
+    ],
+    "values": [
+      { "row": 0, "col": 0, "text": "<số Round>回目 (chữ số toàn cỡ như Round trước)" },
+      { "row": 2, "col": 0, "text": "Mac-Chrome" },
+      { "row": 2, "col": 1, "text": "Evidence" },
+      { "row": 2, "col": 2, "text": "Link Bugs" },
+      { "row": 3, "col": 0, "text": "試験者: Auto (Playwright)\n試験日: <dd/mm/yyyy>", "note": "MỘT ô, 2 dòng ngăn bằng xuống dòng trong ô; không tách 試験日 sang ô / hàng khác. Ngày theo định dạng của Round trước" }
+    ],
+    "keep": "Ô tester (hàng 3, cột 0) KHÔNG gộp; hàng dữ liệu bên dưới: ô giá trị TC nằm ở cột 0 của nhóm, có ô chọn Passed/Failed/Pending/Blocked/Not Test/-; TC không chạy ghi Not Test"
+  },
+  "summary": {
+    "_doc": "Tab 'Test Summary': mỗi Round = 5 cột Passed | Failed | Blocked | Not Test | Pending",
+    "blockWidth": 5,
+    "formatRows": { "start": 0, "endExclusive": 40 },
+    "paste": ["PASTE_FORMAT"],
+    "merges": [
+      { "what": "tiêu đề Round (vd. 4 回目)", "rows": [1, 3], "cols": [0, 5] },
+      { "what": "ô Mac-Chrome", "rows": [3, 4], "cols": [0, 5] }
+    ],
+    "values": [
+      { "row": 1, "col": 0, "text": "<số Round> 回目" },
+      { "row": 3, "col": 0, "text": "Mac-Chrome" },
+      { "row": 4, "cols": ["Passed", "Failed", "Blocked", "Not Test", "Pending"] }
+    ],
+    "formulaPerScreenRow": "=COUNTIF('<tên tab của màn>'!<cột kết quả của Round mới><dòng TC đầu>:<cột kết quả của Round mới><dòng TC cuối>,\"<trạng thái>\") — mỗi trạng thái 1 ô; dòng TC lấy giống công thức của Round trước (vd. $Q$6:$Q$34 → T6:T34). Căn giữa như Round trước (đừng để căn phải). Ô đã có công thức sẵn (template) thì giữ nguyên, chỉ ghi ô còn trống.",
+    "keep": "Chỉ ghi dòng của màn vừa chạy; dòng màn khác giữ nguyên"
+  }
+}

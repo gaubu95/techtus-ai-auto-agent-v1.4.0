@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "pairs": {
+    "SMK-MBR-001": { "sheet": "MB01 - Login and password", "tc": "MB01-001" },
+    "SMK-MBR-002": { "sheet": "MB01 - Login and password", "tc": "MB01-002" },
+    "SMK-MBR-003": { "sheet": "MB02 - Member management", "tc": "MB02-001" },
+    "SMK-MBR-004": { "sheet": "MB02 - Member management", "tc": "MB02-002" },
+    "SMK-MBR-005": { "sheet": "MB02 - Member management", "tc": "MB02-007" },
+    "SMK-MBR-006": { "sheet": "MB02 - Member management", "tc": "MB02-009" }
+  }
+}

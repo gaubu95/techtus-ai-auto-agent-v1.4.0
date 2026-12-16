@@ -1,0 +1,58 @@
+{
+  "note": "Backlog GIẢ LẬP (trial) — không phải issue thật",
+  "issues": {
+    "MBRMOCK-1": {
+      "key": "MBRMOCK-1",
+      "tc": "MB02-008",
+      "title": "[Member management] The list also shows Active members when filtering by status \"Inactive\"",
+      "bugFile": "mb02-member-management/MemberManagement_Bug01_StatusFilterInactive_v1.0.md",
+      "status": "Closed",
+      "assignee": "Dev (giả lập)",
+      "history": [
+        {
+          "at": "2026-10-18T14:41:27.353Z",
+          "who": "Tester (mẫu)",
+          "from": "",
+          "to": "Open",
+          "assignee": ""
+        },
+        {
+          "at": "2026-10-18T14:41:35.743Z",
+          "who": "Dev (giả lập)",
+          "from": "Open",
+          "to": "Ready For Testing",
+          "assignee": "Tester (mẫu)",
+          "comment": "Fixed (simulated)"
+        },
+        {
+          "at": "2026-10-18T14:42:18.394Z",
+          "who": "Tester (mẫu)",
+          "from": "Ready For Testing",
+          "to": "Closed",
+          "assignee": "Dev (giả lập)",
+          "comment": "- Verify OK on - environment\n- Actual result: Every row in the table has the status \"Inactive\"\n- EVD: 20261018-2142_PASS_MB02_-_Member_management_MB02-008_1.png",
+          "attachments": [
+            "bugs/MB02-008/verify/evidence/20261018-2142_PASS_MB02_-_Member_management_MB02-008_1.png"
+          ]
+        }
+      ]
+    },
+    "MBRMOCK-2": {
+      "key": "MBRMOCK-2",
+      "tc": "MB02-005",
+      "title": "[Member management] Searching by part of a name \"Yama\" shows 3 members instead of 2",
+      "bugFile": "mb02-member-management/MemberManagement_Bug02_PartialNameSearchExtraRow_v1.0.md",
+      "status": "Open",
+      "assignee": "",
+      "history": [
+        {
+          "at": "2026-10-28T10:23:12.141Z",
+          "who": "YenTTT",
+          "from": "",
+          "to": "Open",
+          "assignee": ""
+        }
+      ]
+    }
+  }
+}

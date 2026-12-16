@@ -1,0 +1,40 @@
+node_modules/
+.env
+.env.*
+!.env.example
+!.env.*.example
+.auth/
+test-results/
+playwright-report/
+blob-report/
+.playwright-cli/
+report/
+.playwright/
+.playwright-mcp/
+
+# Riêng từng dự án, sinh ra khi chạy (có dữ liệu thật): ảnh chụp kho element, report, ảnh / trace TC fail
+projects/*/_auto/snapshots/
+projects/*/report/
+projects/*/test-results/
+projects/*/results/
+# Ảnh evidence của lượt verify bug (report verify .md vẫn commit)
+projects/*/bugs/**/verify/evidence/
+# Backlog giả lập (npm run bug -- --mock) — dữ liệu trial, không commit
+projects/*/bugs/backlog-mock.*
+# ... trừ dự án mẫu demo-members: dữ liệu giả của bug mẫu MBRMOCK-1, cần có trong gói để verify-bug chạy thử được
+!projects/demo-members/bugs/backlog-mock.*
+
+# Site thử của dự án mẫu (demo-site/): tài khoản sinh ngẫu nhiên khi chạy lần đầu
+demo-site/seed.json
+
+# Dự án thật (dữ liệu khách) chỉ ở máy local; chỉ dự án mẫu demo-members được commit
+projects/*
+!projects/demo-members/
+
+# Zip phát hành sinh ra bởi npm run release
+_release/
+_backup-layout/
+
+# Worktree của Claude Code
+.claude/worktrees/
+!.claude/skills/report/

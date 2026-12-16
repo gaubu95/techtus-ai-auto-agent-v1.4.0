@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Thông tin dự án</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2330; --muted:#5d6879; --line:#d9dee7; --accent:#1f5fd6; --accent-text:#fff; --ok:#177245; --err:#b3261e; --errbg:#fdecea; --okbg:#e8f5ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161d; --card:#1a2029; --text:#e6eaf1; --muted:#9aa5b5; --line:#2e3846; --accent:#5b9dff; --accent-text:#0b1220; --ok:#5fd394; --err:#ff8a80; --errbg:#3a1d1b; --okbg:#173326; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 96px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .lead { color:var(--muted); margin:0 0 20px; }
+  fieldset { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px 6px; margin:0 0 16px; }
+  legend { font-weight:600; padding:0 6px; }
+  label, .field { display:block; font-weight:500; margin:0 0 12px; }
+  .lbl { display:block; }
+  .hint { display:block; font-weight:400; color:var(--muted); font-size:.875rem; }
+  input[type=text], input[type=url], input[type=password], textarea { width:100%; margin-top:4px; padding:9px 10px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+  input:focus, textarea:focus, .drop:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
+  textarea { min-height:76px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:500; }
+  .check input { margin-top:5px; }
+  .drop { display:block; border:2px dashed var(--line); border-radius:10px; padding:16px; text-align:center; color:var(--muted); cursor:pointer; margin-top:4px; }
+  .drop.over { border-color:var(--accent); color:var(--text); }
+  .drop input { display:none; }
+  .files { margin:6px 0 0; padding:0; list-style:none; font-weight:400; font-size:.9rem; }
+  .saved { color:var(--ok); font-size:.85rem; font-weight:400; }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px 16px; }
+  .bar div { max-width:760px; margin:0 auto; display:flex; gap:12px; align-items:center; }
+  button { font:inherit; font-weight:600; padding:10px 22px; border:0; border-radius:8px; background:var(--accent); color:var(--accent-text); cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .msg { padding:12px 14px; border-radius:10px; margin:0 0 16px; }
+  .msg.err { background:var(--errbg); color:var(--err); }
+  .msg.ok { background:var(--okbg); color:var(--ok); }
+  .msg.warn { background:var(--errbg); color:var(--text); border:1px solid var(--err); }
+  .msg ul { margin:6px 0 0; padding-left:20px; }
+  .skip { color:var(--muted); font-size:.875rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Thông tin dự án</h1>
+  <p class="lead">Điền những gì bạn biết. <strong>Ô nào chưa biết hoặc không có thì để trống</strong> — ô đó sẽ được bỏ qua, có thể bổ sung sau. Mật khẩu chỉ được lưu trên máy này, không gửi đi đâu.</p>
+  <div id="result"></div>
+  <form id="form" autocomplete="off" hidden>
+    <fieldset>
+      <legend>1. Trang web cần kiểm thử</legend>
+      <label>Địa chỉ trang web (URL)
+        <span class="hint">Ví dụ: https://ten-du-an.qa.congty.vn — dán địa chỉ trang chủ; nếu dán cả trang đăng nhập cũng được, hệ thống tự lấy phần đầu.</span>
+        <input type="url" id="baseURL" placeholder="Ví dụ: https://ten-du-an.qa.congty.vn">
+        <span class="hint" id="urlNote"></span>
+      </label>
+      <label class="check"><input type="checkbox" id="captcha"> <span>Trang đăng nhập có ô xác nhận "tôi không phải người máy" (CAPTCHA)
+        <span class="hint">Tích nếu có. Khi chạy, trình duyệt sẽ mở ra để bạn tự đăng nhập.</span></span></label>
+    </fieldset>
+
+    <fieldset id="accounts">
+      <legend>2. Tài khoản đăng nhập để test</legend>
+      <div id="roles"></div>
+      <div id="basicBox">
+        <p class="hint" style="margin-top:8px">Một số trang có thêm lớp mật khẩu bên ngoài — hộp thoại hiện ra <em>trước</em> trang đăng nhập (Basic Authentication). Không có thì để trống.</p>
+        <div class="row">
+          <label>Basic Auth — tên <input type="text" id="basicUser" autocomplete="off" placeholder="Ví dụ: qa-user"></label>
+          <label>Basic Auth — mật khẩu <input type="password" id="basicPass" autocomplete="new-password" placeholder="Ví dụ: ********"><span class="saved" id="basicSaved"></span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Tài liệu</legend>
+      <div class="field"><span class="lbl">File test case (Excel .xlsx)</span>
+        <label class="drop" id="dropTc">Kéo thả file vào đây, hoặc bấm để chọn<input type="file" id="fileTc" accept=".xlsx,.xlsm"></label>
+        <ul class="files" id="listTc"></ul><span class="saved" id="tcSaved"></span>
+      </div>
+      <div class="field"><span class="lbl">File spec / đặc tả (có thể chọn nhiều file: .md, .pdf, .docx, .xlsx, .txt)</span>
+        <label class="drop" id="dropSpec">Kéo thả file vào đây, hoặc bấm để chọn<input type="file" id="fileSpec" accept=".md,.pdf,.doc,.docx,.xlsx,.txt" multiple></label>
+        <ul class="files" id="listSpec"></ul><span class="saved" id="specSaved"></span>
+        <p class="hint">Spec của BA nằm ở repo tài liệu (Knowledge Base) thì không cần kéo thả: clone repo đó bằng git vào thư mục knowledge/spec của dự án, AI sẽ chỉ cách ở khung chat.</p>
+      </div>
+      <label>Link Google Sheet — test case chức năng (function) <input type="url" id="lnk-function" placeholder="Ví dụ: https://docs.google.com/spreadsheets/d/1AbC.../edit"></label>
+      <label>Link Google Sheet — smoke test <input type="url" id="lnk-smoke" placeholder="Ví dụ: https://docs.google.com/spreadsheets/d/1AbC.../edit"></label>
+      <label>Link Google Sheet — regression <input type="url" id="lnk-regression" placeholder="Ví dụ: https://docs.google.com/spreadsheets/d/1AbC.../edit"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Backlog (để ghi bug)</legend>
+      <label>Địa chỉ Backlog <span class="hint">Ví dụ: https://congty.backlog.com</span><input type="url" id="bl-url" placeholder="Ví dụ: https://congty.backlog.com"></label>
+      <div class="row">
+        <label>Mã dự án trên Backlog <span class="hint">Chữ in hoa đứng trước số issue, vd ABC trong ABC-123</span><input type="text" id="bl-key" placeholder="Ví dụ: ABC"></label>
+        <label>Trạng thái "Dev đã sửa, chờ test" <span class="hint">Tên đúng như trên Backlog</span><input type="text" id="bl-s1" placeholder="Ví dụ: Ready For Testing"></label>
+        <label>Trạng thái "Đã kiểm tra, đóng" <input type="text" id="bl-s2" placeholder="Ví dụ: Closed"></label>
+        <label>Trạng thái "Mở lại" <input type="text" id="bl-s3" placeholder="Ví dụ: Open"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Giới thiệu dự án (không bắt buộc)</legend>
+      <p class="hint" style="margin-top:0">Viết ngắn gọn, giúp AI hiểu bối cảnh khi test case ghi chưa rõ.</p>
+      <label>Hệ thống này làm gì, ai dùng? <textarea id="ctx-1" placeholder="Ví dụ: Trang quản trị học viên và bài thi. Chỉ quản trị viên dùng."></textarea></label>
+      <label>Có những vai trò nào, mỗi vai trò làm được gì? <textarea id="ctx-2" placeholder="Ví dụ: Quản trị viên: tạo / sửa bài thi. Học viên: làm bài, xem kết quả."></textarea></label>
+      <label>Màn hình nào ảnh hưởng màn hình khác? <span class="hint">Ví dụ: màn quản lý user (admin) dùng để khoá / mở khoá user cho màn đăng nhập</span><textarea id="ctx-3" placeholder="Ví dụ: Màn quản lý học viên ảnh hưởng màn đăng nhập."></textarea></label>
+      <label>Cách tạo dữ liệu / trạng thái đặc biệt <span class="hint">Ví dụ: muốn có user bị khoá thì vào màn quản lý user, chọn user, bấm "Khoá"</span><textarea id="ctx-4" placeholder="Ví dụ: Muốn có học viên bị khoá: vào màn quản lý học viên, chọn học viên, bấm Khoá."></textarea></label>
+    </fieldset>
+  </form>
+</main>
+<div class="bar" id="bar" hidden><div><button id="save" type="button">Lưu thông tin</button><span class="skip">Ô để trống sẽ được bỏ qua.</span></div></div>
+
+<script>
+const T = '__TOKEN__';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const files = { tc: [], spec: [] };
+let confirmedMissing = false;
+
+function renderList(kind) {
+  confirmedMissing = false; $('save').textContent = 'Lưu thông tin'; $('result').innerHTML = '';
+  const ul = $(kind === 'tc' ? 'listTc' : 'listSpec');
+  ul.innerHTML = files[kind].map(f => '<li>• ' + esc(f.name) + '</li>').join('');
+}
+function wireDrop(kind, dropId, inputId, multiple) {
+  const drop = $(dropId), input = $(inputId);
+  const add = list => { const arr = [...list]; files[kind] = multiple ? files[kind].concat(arr) : arr.slice(0, 1); renderList(kind); };
+  input.addEventListener('change', () => { add(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => add(ev.dataTransfer.files));
+}
+
+async function b64(file) {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  let s = '';
+  for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+let state;
+async function init() {
+  const r = await fetch('/api/state?t=' + T);
+  state = await r.json();
+  $('title').textContent = 'Thông tin dự án ' + state.label;
+  $('baseURL').value = state.baseURL || '';
+  $('captcha').checked = !!state.captcha;
+  $('roles').innerHTML = state.roles.map((r, i) => (
+    '<p class="hint" style="margin-top:0"><strong>' + esc(r.label) + '</strong></p><div class="row">' +
+    '<label>Tên đăng nhập <input type="text" id="ru' + i + '" value="' + esc(r.user) + '" autocomplete="off" placeholder="Ví dụ: tester01@congty.vn"></label>' +
+    '<label>Mật khẩu <input type="password" id="rp' + i + '" autocomplete="new-password" placeholder="Ví dụ: ********"><span class="saved">' + (r.hasPass ? 'Đã có mật khẩu đã lưu — để trống nếu không đổi' : '') + '</span></label></div>'
+  )).join('');
+  if (!state.roles.length) $('roles').innerHTML = '<p class="hint">Dự án này chưa khai báo vai trò đăng nhập.</p>';
+  if (!state.basic) $('basicBox').hidden = true;
+  else { $('basicUser').value = state.basic.user || ''; $('basicSaved').textContent = state.basic.hasPass ? 'Đã có mật khẩu đã lưu — để trống nếu không đổi' : ''; }
+  $('bl-url').value = state.backlog.url || ''; $('bl-key').value = state.backlog.projectKey || '';
+  $('bl-s1').value = state.backlog.statusReadyToVerify || ''; $('bl-s2').value = state.backlog.statusVerified || ''; $('bl-s3').value = state.backlog.statusReopen || '';
+  $('tcSaved').textContent = state.tcFile ? 'Đã có file: ' + state.tcFile + ' — chọn file mới nếu muốn thay' : '';
+  $('specSaved').textContent = state.specs.length ? 'Đã có: ' + state.specs.join(', ') : '';
+  for (const k of ['function', 'smoke', 'regression']) $('lnk-' + k).value = state.links[k] || '';
+  state.context.forEach((v, i) => { $('ctx-' + (i + 1)).value = v; });
+  wireDrop('tc', 'dropTc', 'fileTc', false);
+  wireDrop('spec', 'dropSpec', 'fileSpec', true);
+  $('form').hidden = false; $('bar').hidden = false;
+}
+
+function show(kind, title, items) {
+  $('result').innerHTML = '<div class="msg ' + kind + '"><strong>' + esc(title) + '</strong>' +
+    (items && items.length ? '<ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' : '') + '</div>';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('save').addEventListener('click', async () => {
+  const btn = $('save');
+  // Nhắc 1 lần nếu chưa có file test case / spec (cả trong máy lẫn vừa chọn); bấm lần nữa để vẫn lưu
+  const missing = [];
+  if (!files.tc.length && !state.tcFile) missing.push('file test case (Excel)');
+  if (!files.spec.length && !state.specs.length) missing.push('file spec');
+  if (missing.length && !confirmedMissing) {
+    confirmedMissing = true; btn.textContent = 'Vẫn lưu';
+    show('warn', 'Bạn chưa chọn ' + missing.join(' và ') + '. Chọn ở mục 3 hoặc bấm "Vẫn lưu" để lưu như hiện tại (bổ sung sau được).');
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Đang lưu…';
+  try {
+    const payload = {
+      baseURL: $('baseURL').value, captcha: $('captcha').checked,
+      roles: Object.fromEntries(state.roles.map((r, i) => [r.role, { user: $('ru' + i).value, pass: $('rp' + i).value }])),
+      basic: state.basic ? { user: $('basicUser').value, pass: $('basicPass').value } : null,
+      backlog: { url: $('bl-url').value, projectKey: $('bl-key').value, statusReadyToVerify: $('bl-s1').value, statusVerified: $('bl-s2').value, statusReopen: $('bl-s3').value },
+      links: { function: $('lnk-function').value, smoke: $('lnk-smoke').value, regression: $('lnk-regression').value },
+      context: [1, 2, 3, 4].map(n => $('ctx-' + n).value),
+      files: [],
+    };
+    for (const kind of ['tc', 'spec']) for (const f of files[kind]) payload.files.push({ kind, name: f.name, data: await b64(f) });
+    const r = await fetch('/api/save?t=' + T, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const out = await r.json();
+    if (!out.ok) { show('err', 'Chưa lưu được — vui lòng sửa các mục sau rồi bấm Lưu lại:', out.errors); btn.disabled = false; btn.textContent = 'Lưu thông tin'; return; }
+    $('form').hidden = true; $('bar').hidden = true;
+    show('ok', 'Đã lưu xong. Bạn có thể đóng tab này và quay lại Claude.', out.saved);
+  } catch (e) {
+    show('err', 'Không lưu được: ' + e.message + '. Nếu cửa sổ lệnh đã đóng, hãy nhờ Claude mở lại biểu mẫu.');
+    btn.disabled = false; btn.textContent = 'Lưu thông tin';
+  }
+});
+
+$('baseURL').addEventListener('blur', () => {
+  const v = $('baseURL').value.trim();
+  try { const u = new URL(v); const o = u.origin; $('urlNote').textContent = v && (u.pathname.replace(/\/+$/, '') || u.search || u.hash) ? 'Hệ thống sẽ lưu địa chỉ gốc: ' + o : ''; } catch { $('urlNote').textContent = ''; }
+});
+
+init().catch(e => show('err', 'Không mở được biểu mẫu: ' + e.message));
+</script>
+</body>
+</html>

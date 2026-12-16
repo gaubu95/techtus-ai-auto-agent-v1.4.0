@@ -1,0 +1,72 @@
+{
+  "name": "DEMO-MEMBERS",
+  "baseURL": "http://127.0.0.1:4311",
+  "loginPath": "/members",
+  "loginMode": "form",
+  "loginSubmitName": "Sign in",
+  "loggedInSign": {
+    "role": "navigation",
+    "name": "Main"
+  },
+  "env": {
+    "user": "ADMIN_USER",
+    "password": "ADMIN_PASSWORD",
+    "tcFile": "TC_FILE"
+  },
+  "accounts": {
+    "admin": {
+      "user": "ADMIN_USER",
+      "password": "ADMIN_PASSWORD"
+    },
+    "user": {
+      "user": "USER_USER",
+      "password": "USER_PASSWORD"
+    }
+  },
+  "basicAuth": {
+    "user": "BASIC_AUTH_USER",
+    "password": "BASIC_AUTH_PASS"
+  },
+  "apiBaseURL": "",
+  "environments": {
+    "qa": {
+      "baseURL": "",
+      "apiBaseURL": ""
+    },
+    "stg": {
+      "baseURL": "",
+      "apiBaseURL": ""
+    }
+  },
+  "tcSheet": {
+    "mb01-login-and-password": [
+      "MB01 - Login and password"
+    ],
+    "mb02-member-management": [
+      "MB02 - Member management"
+    ]
+  },
+  "tcFirstRow": 6,
+  "columnMap": {
+    "id": "B",
+    "category": "C",
+    "subCategory": "D",
+    "objective": "E",
+    "testData": "F",
+    "preCondition": "G",
+    "steps": "H",
+    "expected": "I",
+    "remark": "J"
+  },
+  "sample": true,
+  "autoTarget": 70,
+  "backlog": {
+    "url": "https://demo.backlog.example",
+    "projectKey": "MBR",
+    "issueType": "Bug",
+    "statusReadyToVerify": "Ready For Testing",
+    "statusVerified": "Closed",
+    "statusReopen": "Open"
+  },
+  "workers": 1
+}
